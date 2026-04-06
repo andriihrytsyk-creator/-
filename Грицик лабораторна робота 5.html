@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Грицик Андрій — Портфоліо</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000;
+    --white: #fff;
+    --bg: #f5f5f7;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --border: #d2d2d7;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+    --ease-out: cubic-bezier(.22,1,.36,1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 52px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 max(24px, env(safe-area-inset-left));
+    animation: navSlideDown .6s var(--ease-out) both;
+  }
+
+  @keyframes navSlideDown {
+    from { opacity: 0; transform: translateY(-100%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-logo {
+    font-size: .95rem; font-weight: 600; letter-spacing: -.02em;
+    color: var(--text); text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+
+  .nav-links a {
+    font-size: .82rem; color: var(--muted); text-decoration: none;
+    transition: color .25s var(--ease-out);
+    letter-spacing: -.01em; position: relative;
+  }
+
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 1px; background: var(--text);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .3s var(--ease-out);
+  }
+
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ── SECTIONS ── */
+  section { padding: 120px 24px; max-width: 980px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100svh; position: relative;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding-top: 52px; max-width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: .85rem; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 28px;
+    opacity: 0; animation: heroFadeUp .7s .15s var(--ease-out) forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(3.2rem, 10vw, 7.5rem);
+    font-weight: 700; letter-spacing: -.05em; line-height: .97;
+    color: var(--text);
+  }
+
+  .hero-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .hero-word-inner {
+    display: inline-block;
+    opacity: 0; animation: wordReveal .9s var(--ease-out) forwards;
+  }
+  .hero-word:nth-child(1) .hero-word-inner { animation-delay: .3s; }
+  .hero-word:nth-child(2) .hero-word-inner { animation-delay: .5s; }
+
+  @keyframes wordReveal {
+    from { opacity: 0; transform: translateY(110%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--muted); font-weight: 400; letter-spacing: -.02em;
+    opacity: 0; animation: heroFadeUp .8s .75s var(--ease-out) forwards;
+  }
+
+  .hero-cta {
+    margin-top: 48px; display: inline-block; padding: 15px 30px;
+    background: var(--text); color: var(--white);
+    border-radius: 980px; font-size: .9rem; font-weight: 500;
+    text-decoration: none; letter-spacing: -.01em;
+    transition: background .25s, transform .4s var(--ease-spring), box-shadow .3s;
+    opacity: 0; animation: heroFadeUp .8s .95s var(--ease-out) forwards;
+    will-change: transform;
+  }
+
+  .hero-cta:hover { background: #2d2d2f; transform: scale(1.06) translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.18); }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 44px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: heroFadeUp .7s 1.4s var(--ease-out) forwards;
+  }
+
+  .scroll-track {
+    width: 22px; height: 36px; border: 1.5px solid var(--border);
+    border-radius: 11px; display: flex; justify-content: center; padding-top: 6px;
+  }
+
+  .scroll-dot {
+    width: 4px; height: 4px; background: var(--muted);
+    border-radius: 50%; animation: scrollBounce 1.8s var(--ease-out) infinite;
+  }
+
+  @keyframes scrollBounce {
+    0%   { transform: translateY(0); opacity: 1; }
+    60%  { transform: translateY(12px); opacity: .2; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── SECTION COMMON ── */
+  .section-label {
+    font-size: .74rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 700; letter-spacing: -.05em; line-height: 1.07;
+    margin-bottom: 32px;
+  }
+
+  /* ── ABOUT ── */
+  #about { border-top: 1px solid var(--border); }
+
+  .about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.78; color: var(--muted);
+    margin-bottom: 18px; letter-spacing: -.01em;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-facts { display: flex; flex-direction: column; gap: 14px; }
+
+  .fact {
+    padding: 18px 22px; border: 1px solid var(--border);
+    border-radius: 16px; background: var(--bg);
+    transition: transform .4s var(--ease-spring), box-shadow .3s, border-color .3s;
+    will-change: transform;
+  }
+  .fact:hover { transform: translateX(6px); border-color: #b8b8bd; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .fact-label { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .fact-value { font-size: .98rem; font-weight: 500; color: var(--text); letter-spacing: -.02em; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    background: var(--bg); max-width: 100%;
+    padding-left: max(24px, calc((100vw - 980px)/2));
+    padding-right: max(24px, calc((100vw - 980px)/2));
+  }
+  #achievements > * { max-width: 980px; margin-left: auto; margin-right: auto; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+
+  .card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 34px 28px;
+    transition: transform .45s var(--ease-spring), box-shadow .35s, border-color .3s;
+    cursor: default; will-change: transform; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,.025), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.1); border-color: #c2c2c7; }
+  .card:hover::before { opacity: 1; }
+  .card-icon { font-size: 2rem; margin-bottom: 18px; display: block; transition: transform .4s var(--ease-spring); }
+  .card:hover .card-icon { transform: scale(1.15) rotate(-4deg); }
+  .card-title { font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; color: var(--text); margin-bottom: 8px; }
+  .card-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; letter-spacing: -.01em; }
+
+  /* ── SKILLS ── */
+  #skills { border-top: 1px solid var(--border); }
+
+  .skills-intro {
+    font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+    max-width: 540px; margin-bottom: 40px; letter-spacing: -.01em;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border: 1px solid var(--border);
+    border-radius: 980px; font-size: .88rem; font-weight: 500;
+    color: var(--text); letter-spacing: -.01em;
+    background: var(--white); cursor: default;
+    opacity: 0; transform: translateY(16px) scale(.96); filter: blur(2px);
+    transition: opacity .5s var(--ease-out), transform .5s var(--ease-out),
+                filter .5s var(--ease-out), background .25s, border-color .25s,
+                color .25s, box-shadow .3s;
+    will-change: opacity, transform;
+  }
+  .pill.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  .pill:hover { background: var(--text); color: var(--white); border-color: var(--text); transform: translateY(-3px) scale(1.04) !important; box-shadow: 0 6px 20px rgba(0,0,0,.14); }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; transition: background .25s; }
+  .pill:hover .pill-dot { background: rgba(255,255,255,.45); }
+
+  /* ── VAULT ── */
+  #vault {
+    background: var(--black); max-width: 100%; color: var(--white);
+    padding-left: max(24px, calc((100vw - 980px)/2));
+    padding-right: max(24px, calc((100vw - 980px)/2));
+  }
+  #vault > * { max-width: 980px; margin-left: auto; margin-right: auto; }
+  #vault .section-label { color: rgba(255,255,255,.35); }
+  #vault .section-title { color: var(--white); }
+
+  .quote {
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    font-weight: 300; letter-spacing: -.03em; line-height: 1.5;
+    color: rgba(255,255,255,.82); max-width: 640px;
+    border-left: 1.5px solid rgba(255,255,255,.15);
+    padding-left: 24px; margin: 44px 0 64px;
+  }
+  .quote cite {
+    display: block; margin-top: 18px; font-size: .8rem;
+    font-style: normal; color: rgba(255,255,255,.28);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .learning-card {
+    border: 1px solid rgba(255,255,255,.09); border-radius: 20px;
+    padding: 30px 24px; background: rgba(255,255,255,.04);
+    transition: background .35s, transform .45s var(--ease-spring), border-color .3s;
+    will-change: transform;
+  }
+  .learning-card:hover { background: rgba(255,255,255,.09); transform: translateY(-5px); border-color: rgba(255,255,255,.18); }
+  .lc-icon { font-size: 1.9rem; margin-bottom: 16px; display: block; transition: transform .4s var(--ease-spring); }
+  .learning-card:hover .lc-icon { transform: scale(1.15) rotate(-4deg); }
+  .lc-title { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,.9); margin-bottom: 6px; letter-spacing: -.02em; }
+  .lc-desc { font-size: .84rem; color: rgba(255,255,255,.38); line-height: 1.65; }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid var(--border); text-align: center; }
+  #contact .section-title { margin-bottom: 14px; }
+
+  .contact-sub { font-size: 1.05rem; color: var(--muted); margin-bottom: 40px; letter-spacing: -.01em; }
+
+  .contact-link {
+    display: inline-block; font-size: 1.1rem; font-weight: 500;
+    color: var(--text); text-decoration: none; letter-spacing: -.02em;
+    position: relative;
+  }
+  .contact-link::after {
+    content: ''; position: absolute; left: 0; bottom: -3px;
+    width: 100%; height: 1px; background: var(--text);
+    transform: scaleX(1); transform-origin: left;
+    transition: transform .35s var(--ease-out);
+  }
+  .contact-link:hover::after { transform: scaleX(0); transform-origin: right; }
+  .contact-link:hover { color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border); padding: 40px 24px;
+    text-align: center; color: var(--muted); font-size: .8rem;
+    letter-spacing: -.01em; line-height: 1.8;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px); filter: blur(4px);
+    transition:
+      opacity .8s var(--ease-out),
+      transform .8s var(--ease-out),
+      filter .8s var(--ease-out);
+    will-change: opacity, transform, filter;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+  .reveal-delay-1 { transition-delay: .08s; }
+  .reveal-delay-2 { transition-delay: .18s; }
+  .reveal-delay-3 { transition-delay: .28s; }
+
+  .cards-grid .card:nth-child(1) { transition-delay: .06s; }
+  .cards-grid .card:nth-child(2) { transition-delay: .16s; }
+  .cards-grid .card:nth-child(3) { transition-delay: .26s; }
+
+  .learning-grid .learning-card:nth-child(1) { transition-delay: .06s; }
+  .learning-grid .learning-card:nth-child(2) { transition-delay: .16s; }
+  .learning-grid .learning-card:nth-child(3) { transition-delay: .26s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    section { padding: 80px 20px; }
+    .about-body { grid-template-columns: 1fr; gap: 32px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .learning-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) { .nav-links { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">АГ</a>
+  <ul class="nav-links">
+    <li><a href="#about">Про мене</a></li>
+    <li><a href="#achievements">Досягнення</a></li>
+    <li><a href="#skills">Навички</a></li>
+    <li><a href="#vault">Скарбничка</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Портфоліо студента</p>
+    <h1 class="hero-name">
+      <span class="hero-word"><span class="hero-word-inner">Грицик</span></span>
+      <br>
+      <span class="hero-word"><span class="hero-word-inner">Андрій</span></span>
+    </h1>
+    <p class="hero-sub">Студент УЖНУ · Факультет МЕВ</p>
+    <a href="#about" class="hero-cta">Дізнатись більше</a>
+    <div class="scroll-hint">
+      <div class="scroll-track"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">Про мене</p>
+    <h2 class="section-title reveal reveal-delay-1">Молодий,<br>але вже у справі.</h2>
+    <div class="about-body">
+      <div class="about-text reveal reveal-delay-2">
+        <p>Я — студент Ужгородського національного університету, факультету міжнародних економічних відносин. Цікавлюсь перетином технологій і глобальної економіки, шукаю власний шлях у цьому великому світі.</p>
+        <p>У вільний час займаюсь спортом, захоплююсь vibe coding і відеоіграми. Вивчаю Python, вдосконалюю англійську — крок за кроком, без зупинок.</p>
+        <p>Мета — розвиватись у сфері технологій та міжнародних відносин, поєднуючи аналітичне мислення з сучасними інструментами.</p>
+      </div>
+      <div class="about-facts reveal reveal-delay-3">
+        <div class="fact"><div class="fact-label">Університет</div><div class="fact-value">УЖНУ, Ужгород</div></div>
+        <div class="fact"><div class="fact-label">Факультет</div><div class="fact-value">Міжнародні економічні відносини</div></div>
+        <div class="fact"><div class="fact-label">Інтереси</div><div class="fact-value">Технології, спорт, ігри</div></div>
+        <div class="fact"><div class="fact-label">Зараз вивчаю</div><div class="fact-value">Python · Англійська B2</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <p class="section-label reveal">Досягнення</p>
+    <h2 class="section-title reveal reveal-delay-1">Результати,<br>якими пишаюсь.</h2>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <span class="card-icon">🥇</span>
+        <div class="card-title">1 місце на олімпіаді з інформатики</div>
+        <div class="card-desc">Шкільна олімпіада з інформатики. Перше місце серед учнів — перший серйозний сигнал, що технології це моє.</div>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">📜</span>
+        <div class="card-title">Сертифікат Prometheus</div>
+        <div class="card-desc">Онлайн-курс «Основи програмування» на платформі Prometheus. Перший крок у світ коду — зроблено.</div>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">🏆</span>
+        <div class="card-title">Призер шкільної олімпіади з англійської мови</div>
+        <div class="card-desc">Районний етап олімпіади з англійської мови. Письмовий тур та усна частина з аудіюванням</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label reveal">Навички</p>
+    <h2 class="section-title reveal reveal-delay-1">Мій інструментарій.</h2>
+    <p class="skills-intro reveal reveal-delay-2">Технічний старт плюс живе розуміння людей — саме це потрібно на перетині IT та міжнародних відносин.</p>
+    <div class="pills" id="pillsContainer">
+      <span class="pill"><span class="pill-dot"></span>Python (Junior)</span>
+      <span class="pill"><span class="pill-dot"></span>Англійська B2</span>
+      <span class="pill"><span class="pill-dot"></span>Спорт</span>
+      <span class="pill"><span class="pill-dot"></span>Vibe Coding</span>
+      <span class="pill"><span class="pill-dot"></span>Відеоігри</span>
+      <span class="pill"><span class="pill-dot"></span>MS Office</span>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section id="vault">
+    <p class="section-label reveal">Онлайн скарбничка</p>
+    <h2 class="section-title reveal reveal-delay-1">Те, що<br>надихає мене.</h2>
+    <blockquote class="quote reveal reveal-delay-2">
+      «Єдиний спосіб робити велику роботу — це любити те, що ти робиш. Якщо ти ще не знайшов своє — шукай далі. Не зупиняйся.»
+      <cite>— Стів Джобс, Stanford Commencement, 2005</cite>
+    </blockquote>
+    <div class="learning-grid">
+      <div class="learning-card reveal">
+        <span class="lc-icon">🐍</span>
+        <div class="lc-title">Python</div>
+        <div class="lc-desc">Вивчаю синтаксис, алгоритми та основи автоматизації. Практикую щодня.</div>
+      </div>
+      <div class="learning-card reveal">
+        <span class="lc-icon">🌐</span>
+        <div class="lc-title">Англійська мова</div>
+        <div class="lc-desc">Рівень B2. Покращую reading, listening та speaking для академічних і ділових цілей.</div>
+      </div>
+      <div class="learning-card reveal">
+        <span class="lc-icon">💻</span>
+        <div class="lc-title">Веб-технології</div>
+        <div class="lc-desc">Знайомлюсь із HTML/CSS, базовими принципами веб-розробки та дизайну.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal">Контакти</p>
+    <h2 class="section-title reveal reveal-delay-1">Є питання?<br>Пишіть.</h2>
+    <p class="contact-sub reveal reveal-delay-2">Найшвидший спосіб зі мною зв'язатись — email.</p>
+    <a href="mailto:andrii.hrytsyk@student.uzhnu.edu.ua" class="contact-link reveal reveal-delay-3">andrii.hrytsyk@student.uzhnu.edu.ua</a>
+  </section>
+
+</main>
+
+<footer></footer>
+
+<script>
+  // ── Intersection Observer for .reveal ──
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── Pills staggered reveal ──
+  const pillsIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.pill').forEach((pill, i) => {
+        setTimeout(() => pill.classList.add('visible'), i * 75);
+      });
+      pillsIO.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  const pillsContainer = document.getElementById('pillsContainer');
+  if (pillsContainer) pillsIO.observe(pillsContainer);
+
+  // ── Active nav link via IntersectionObserver ──
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + e.target.id ? 'var(--text)' : '';
+      });
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('section[id]').forEach(s => sectionIO.observe(s));
+</script>
+
+</body>
+</html>
